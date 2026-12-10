@@ -388,3 +388,79 @@
         transition: none;
     }
 }
+/* ===== SMOOTH PERFORMANCE OPTIMIZATION ===== */
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+}
+
+#romanticParticles {
+    opacity: 0.40;
+    pointer-events: none;
+}
+
+.floating-particle {
+    will-change: transform, opacity;
+    animation-timing-function: linear;
+    text-shadow: none;
+}
+
+.floating-particle.romantic-balloon {
+    width: 18px;
+    height: 25px;
+    box-shadow: none;
+}
+
+.romantic-balloon::before {
+    left: 6px;
+}
+
+.romantic-balloon::after {
+    height: 22px;
+    top: 29px;
+}
+
+.floating-particle.heart {
+    font-size: 18px;
+}
+
+.floating-particle.sparkle {
+    font-size: 12px;
+}
+
+/* Smooth section reveal */
+
+.scroll-reveal {
+    transform: translateY(15px);
+    transition: opacity .6s ease,
+                transform .6s ease;
+}
+
+.scroll-reveal.revealed {
+    transform: translateY(0);
+}
+
+/* Mobile optimization */
+
+@media (max-width: 650px) {
+
+    #romanticParticles {
+        opacity: 0.60;
+    }
+
+    .floating-particle.romantic-balloon {
+        width: 15px;
+        height: 21px;
+    }
+
+    .floating-particle.heart {
+        font-size: 15px;
+    }
+
+    .topbar {
+        backdrop-filter: none;
+        background: #fffaf6;
+    }
+
+}

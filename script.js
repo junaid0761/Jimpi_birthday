@@ -296,7 +296,7 @@ function createRomanticParticle() {
     );
 
     particle.style.animationDuration =
-        `${7 + Math.random() * 7}s`;
+        `${14 + Math.random() * 6}s`;
 
     romanticLayer.appendChild(particle);
 
@@ -304,7 +304,7 @@ function createRomanticParticle() {
         particle.remove();
     });
 
-    setTimeout(() => particle.remove(), 15000);
+    setTimeout(() => particle.remove(), 22000);
 }
 
 
@@ -318,16 +318,16 @@ function startRomanticAnimations() {
 
     if (reducedMotion.matches) return;
 
-    for (let i = 0; i < 10; i++) {
+    for (let i = 0; i < 3; i++) {
 
         setTimeout(createRomanticParticle, i * 200);
 
     }
 
-    romanticInterval = setInterval(
-        createRomanticParticle,
-        500
-    );
+ romanticInterval = setInterval(
+    createRomanticParticle,
+    2500
+);
 
 }
 
