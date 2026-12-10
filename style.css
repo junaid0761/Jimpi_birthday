@@ -20,3 +20,371 @@
     border-radius: 18px;
     box-shadow: 0 10px 30px #0002;
 }
+
+/* ===== JUNPI ROMANTIC ANIMATIONS ===== */
+
+#romanticParticles {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.floating-particle {
+    position: absolute;
+    bottom: -80px;
+    opacity: 0;
+    pointer-events: none;
+    user-select: none;
+    animation-timing-function: linear;
+    animation-fill-mode: forwards;
+}
+
+/* Floating Hearts */
+
+.floating-particle.heart {
+    color: #ff6b9d;
+    font-size: var(--particle-size, 24px);
+    text-shadow: 0 0 10px #ffb6c1;
+    animation-name: heartFloat;
+}
+
+/* Floating Balloons */
+
+.floating-particle.romantic-balloon {
+    width: 28px;
+    height: 36px;
+    border-radius: 50% 50% 45% 45%;
+    background: var(--balloon-color, #ff6b9d);
+    box-shadow: inset -5px -5px 8px #0001;
+    animation-name: romanticBalloonFloat;
+}
+
+.romantic-balloon::before {
+    content: "";
+    position: absolute;
+    bottom: -5px;
+    left: 11px;
+    border-left: 3px solid transparent;
+    border-right: 3px solid transparent;
+    border-top: 6px solid var(--balloon-color);
+}
+
+.romantic-balloon::after {
+    content: "";
+    position: absolute;
+    width: 1px;
+    height: 35px;
+    background: #b99b9b;
+    top: 40px;
+    left: 50%;
+}
+
+/* Floating Sparkles */
+
+.floating-particle.sparkle {
+    color: #e9a64d;
+    font-size: var(--particle-size, 18px);
+    animation-name: heartFloat;
+    text-shadow: 0 0 12px #ffd700;
+}
+
+/* Heart Animation */
+
+@keyframes heartFloat {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: .8;
+    }
+
+    80% {
+        opacity: .7;
+    }
+
+    100% {
+        transform: translateY(-120vh)
+        translateX(var(--drift, 30px))
+        rotate(40deg);
+        opacity: 0;
+    }
+}
+
+/* Balloon Animation */
+
+@keyframes romanticBalloonFloat {
+    0% {
+        transform: translateY(0) rotate(-8deg);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: .8;
+    }
+
+    50% {
+        transform: translateY(-60vh)
+        translateX(35px) rotate(8deg);
+    }
+
+    100% {
+        transform: translateY(-120vh)
+        translateX(-25px) rotate(-8deg);
+        opacity: 0;
+    }
+}
+
+/* Scroll Reveal */
+
+.scroll-reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity .9s ease,
+                transform .9s ease;
+}
+
+.scroll-reveal.revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Photo Hover Animation */
+
+.gallery figure {
+    transition: transform .4s ease,
+                box-shadow .4s ease;
+}
+
+.gallery figure:hover {
+    transform: translateY(-8px) rotate(1deg);
+    box-shadow: 0 15px 35px #e83c7530;
+}
+
+/* Wish Card Animation */
+
+.wish-card {
+    transition: transform .3s ease;
+}
+
+.wish-card:hover {
+    transform: translateY(-6px);
+}
+
+/* Final Heart Animation */
+
+.final-heart {
+    animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .scroll-reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .floating-particle {
+        display: none;
+    }
+
+    .final-heart {
+        animation: none;
+    }
+}
+/* ===== MARRIAGE PROPOSAL ===== */
+
+.proposal-section {
+    text-align: center;
+    background: linear-gradient(
+        135deg,
+        #fff0f5,
+        #ffe1e8,
+        #fff8f1
+    );
+    border-radius: 30px;
+    margin: 40px auto;
+    overflow: hidden;
+}
+
+.proposal-ring {
+    font-size: 85px;
+    margin: 25px 0;
+    animation: ringFloat 2s ease-in-out infinite;
+}
+
+.proposal-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 7vw, 55px);
+    color: #e83c75;
+}
+
+.proposal-section p {
+    max-width: 550px;
+    margin: 20px auto;
+    color: #887b76;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.proposal-buttons {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 15px;
+    height: 190px;
+    max-width: 500px;
+    margin: 35px auto 0;
+}
+
+.yes-btn,
+.no-btn {
+    border: none;
+    padding: 15px 22px;
+    border-radius: 40px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.yes-btn {
+    background: linear-gradient(
+        135deg, #ff4081, #e91e63
+    );
+    color: white;
+    box-shadow: 0 8px 25px #e83c7540;
+    animation: yesPulse 1.5s infinite;
+}
+
+.no-btn {
+    background: white;
+    color: #e83c75;
+    border: 1px solid #f5b6c8;
+    transition: left .15s, top .15s;
+}
+
+#proposalError {
+    color: #e91e63;
+    font-weight: bold;
+    min-height: 30px;
+    margin-top: 0;
+}
+
+#proposalSuccess {
+    display: none;
+    padding: 30px 10px;
+}
+
+#proposalSuccess.show {
+    display: block;
+    animation: proposalPop .8s ease;
+}
+
+.success-heart {
+    font-size: 90px;
+    animation: yesPulse 1s infinite;
+}
+
+#proposalSuccess h3 {
+    color: #e83c75;
+    font-size: 25px;
+}
+
+.proposal-signature {
+    margin-top: 30px;
+    color: #6e3925;
+    font-size: 20px;
+}
+
+@keyframes ringFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(-5deg);
+    }
+
+    50% {
+        transform: translateY(-15px) rotate(5deg);
+    }
+}
+
+@keyframes yesPulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.08);
+    }
+}
+
+@keyframes proposalPop {
+    from {
+        opacity: 0;
+        transform: scale(.6);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 650px) {
+
+    .proposal-section {
+        margin: 25px 12px;
+        padding: 45px 15px;
+    }
+
+    .proposal-ring {
+        font-size: 65px;
+    }
+
+    .yes-btn,
+    .no-btn {
+        font-size: 13px;
+        padding: 13px 16px;
+    }
+
+    .proposal-section p {
+        font-size: 15px;
+    }
+
+    .proposal-buttons {
+        gap: 12px;
+        height: 180px;
+    }
+}
+
+/* Respect accessibility settings */
+
+@media (prefers-reduced-motion: reduce) {
+    .proposal-ring,
+    .yes-btn,
+    .success-heart,
+    #proposalSuccess.show {
+        animation: none;
+    }
+
+    .no-btn {
+        transition: none;
+    }
+}
