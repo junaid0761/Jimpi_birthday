@@ -567,3 +567,37 @@ html {
         animation: none;
     }
 }
+/* ===== MOBILE FULL SCREEN PHOTO FIX ===== */
+
+@media (max-width: 650px) {
+
+    #photoViewer.active {
+        display: flex;
+        position: fixed;
+        inset: 0;
+        width: 100vw;
+        height: 100dvh;
+        padding: 0;
+        margin: 0;
+        z-index: 999999;
+    }
+
+    #fullPhoto {
+        width: 100vw;
+        height: 100dvh;
+        max-width: none;
+        max-height: none;
+        object-fit: contain;
+        border-radius: 0;
+        margin: 0;
+    }
+
+    #closePhoto {
+        top: 15px;
+        right: 15px;
+    }
+
+    #photoCounter {
+        bottom: 20px;
+    }
+}
