@@ -186,6 +186,22 @@
   <footer>Made with love, just for Jimpi · Junpi ♡</footer>
   <audio id="bgMusic" src="music/our-song.mp3" loop></audio>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <!-- FULL SCREEN PHOTO VIEWER -->
+
+<div id="photoViewer" role="dialog"
+     aria-modal="true" aria-label="Photo viewer">
+
+    <button id="closePhoto" aria-label="Close">×</button>
+
+    <button id="prevPhoto" aria-label="Previous">❮</button>
+
+    <img id="fullPhoto" src="" alt="Full screen photo">
+
+    <button id="nextPhoto" aria-label="Next">❯</button>
+
+    <div id="photoCounter"></div>
+
+</div>
   <script src="script.js?v=4"></script>
 </body>
 </html>

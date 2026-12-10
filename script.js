@@ -555,3 +555,135 @@ if (yesBtn && proposalSuccess &&
     });
 
 }
+/* ===== FULL SCREEN PHOTO GALLERY ===== */
+
+const galleryPhotos = document.querySelectorAll(".gallery img");
+
+const photoViewer = document.getElementById("photoViewer");
+const fullPhoto = document.getElementById("fullPhoto");
+const closePhoto = document.getElementById("closePhoto");
+const prevPhoto = document.getElementById("prevPhoto");
+const nextPhoto = document.getElementById("nextPhoto");
+const photoCounter = document.getElementById("photoCounter");
+
+let currentPhotoIndex = 0;
+let previousOverflow = "";
+let lastPhoto = null;
+
+function showFullPhoto(index) {
+
+    if (!galleryPhotos.length) return;
+
+    currentPhotoIndex =
+        (index + galleryPhotos.length) % galleryPhotos.length;
+
+    fullPhoto.src = galleryPhotos[currentPhotoIndex].src;
+    fullPhoto.alt = galleryPhotos[currentPhotoIndex].alt;
+
+    photoCounter.textContent =
+        `${currentPhotoIndex + 1} / ${galleryPhotos.length}`;
+
+    if (!photoViewer.classList.contains("active")) {
+        previousOverflow = document.body.style.overflow;
+        lastPhoto = document.activeElement;
+    }
+
+    photoViewer.classList.add("active");
+
+    document.body.style.overflow = "hidden";
+
+    closePhoto.focus({ preventScroll: true });
+}
+
+function closeFullPhoto() {
+
+    photoViewer.classList.remove("active");
+
+    document.body.style.overflow = previousOverflow;
+
+    if (lastPhoto) {
+        lastPhoto.focus({ preventScroll: true });
+    }
+}
+
+galleryPhotos.forEach((photo, index) => {
+
+    photo.tabIndex = 0;
+
+    photo.addEventListener("click", () => {
+        showFullPhoto(index);
+    });
+
+    photo.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            showFullPhoto(index);
+        }
+    });
+
+});
+
+closePhoto.addEventListener("click", closeFullPhoto);
+
+nextPhoto.addEventListener("click", () => {
+    showFullPhoto(currentPhotoIndex + 1);
+});
+
+prevPhoto.addEventListener("click", () => {
+    showFullPhoto(currentPhotoIndex - 1);
+});
+
+// Close by clicking outside the photo
+
+photoViewer.addEventListener("click", (event) => {
+
+    if (event.target === photoViewer) {
+        closeFullPhoto();
+    }
+
+});
+
+// Keyboard controls
+
+document.addEventListener("keydown", (event) => {
+
+    if (!photoViewer.classList.contains("active")) return;
+
+    if (event.key === "Escape") {
+        closeFullPhoto();
+    }
+
+    if (event.key === "ArrowRight") {
+        showFullPhoto(currentPhotoIndex + 1);
+    }
+
+    if (event.key === "ArrowLeft") {
+        showFullPhoto(currentPhotoIndex - 1);
+    }
+
+});
+
+// Mobile swipe controls
+
+let photoTouchStart = 0;
+
+fullPhoto.addEventListener("touchstart", (event) => {
+
+    photoTouchStart = event.changedTouches[0].screenX;
+
+}, { passive: true });
+
+fullPhoto.addEventListener("touchend", (event) => {
+
+    const difference =
+        photoTouchStart - event.changedTouches[0].screenX;
+
+    if (difference > 50) {
+        showFullPhoto(currentPhotoIndex + 1);
+    }
+
+    if (difference < -50) {
+        showFullPhoto(currentPhotoIndex - 1);
+    }
+
+}, { passive: true });
