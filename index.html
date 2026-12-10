@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fff3ee" />
+  <title>Happy Birthday, Jimpi ❤️</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="sparkles" aria-hidden="true"></div>
+  <header class="topbar" style="display:none">
+    <div class="brand"><span class="brand-icon">♥</span> Junpi <span class="brand-light">memories</span></div>
+    <button class="music-toggle" id="musicToggle" aria-label="Toggle music">♫ <span>Music</span></button>
+  </header>
+
+  <div class="welcome-screen" id="welcomeScreen">
+    <div class="welcome-content">
+      <div class="welcome-kicker">A little surprise, made just for you</div>
+      <h1>Welcome, <span>Amar Sonu </span>! 💗</h1>
+      <p class="welcome-hint">Someone has a birthday surprise waiting for you...</p>
+      <button class="gift-box" id="giftBox" aria-label="Open your birthday surprise"><span class="gift-lid"></span><span class="gift-bow">♡</span><span class="gift-body"></span><span class="gift-label">Tap to open</span></button>
+      <div class="tap-note">Touch the gift box 🎁</div>
+    </div>
+  </div>
+  <div class="birthday-reveal" id="birthdayReveal" aria-hidden="true">
+    <div class="balloon-layer" id="balloonLayer"></div>
+    <div class="reveal-card"><div class="reveal-confetti">✨ 🎉 ✨</div><div class="reveal-small">Today is your special day</div>
+      <h2>Happy Birthday,<br><span> Ma'am</span> 😚🫂❤️</h2>
+      <p>May your day be as beautiful and special as you are to me.</p>
+      <button class="primary-btn" id="enterWebsite">Open your birthday wishes <span>♥</span></button>
+    </div>
+  </div>
+  <main id="mainContent" class="site-content">
+    <section class="hero section" id="home">
+      <div class="eyebrow">A little surprise made with love</div>
+      <h1>Happy Birthday,<br><span>my Jimpi!</span> 💗</h1>
+      <p class="hero-copy">Today is all about you. I made a little corner of the internet just to remind you how special you are to me.</p>
+      <button class="primary-btn" id="openLetter">Open your surprise <span>♥</span></button>
+      <div class="scroll-note">A little love is waiting below ↓</div>
+      <div class="hero-flower flower-one">✿</div><div class="hero-flower flower-two">✿</div>
+    </section>
+
+    <section class="section letter-section" id="letter">
+      <div class="section-kicker">A letter for you</div>
+      <div class="letter-card">
+        <div class="letter-top">For my dearest Jimpi <span>♡</span></div>
+        <div class="letter-content">
+          <p>Happy Birthday, amar Sonu😚😚😚🫂❤️❤️</p>
+          <p>I don't know how to put all my feelings into words, but I want you to know how special you are to me. You came into my life and made it more beautiful than I ever imagined.</p>
+          <p>You're not just someone I love; you're my happiness, my peace, my favourite person, and the one I want beside me in every moment of life.</p>
+          <p>I may not be perfect, and I don't claim to be the best, but I promise to keep loving you, caring for you, and choosing you every single day. No matter how many times life gives me a choice, my answer will always be you.</p>
+          <p>I wish I could make every dream of yours come true and give you all the happiness you deserve. May Allah bless you with a beautiful life, endless happiness, good health, and everything your heart wishes for.</p>
+          <p>Thank you for being my Jimpi. I hope we celebrate many more birthdays together, creating beautiful memories along the way.</p>
+          <p class="letter-sign">Yours, always,<br><strong>Junaid (Tmr Kalu) 💗</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wishes-section">
+      <div class="section-kicker">Four little wishes</div>
+      <h2>Little things I want you to know</h2>
+      <div class="wish-grid">
+        <article class="wish-card"><span>01</span><p>You're my favourite notification, my favourite person, and my favourite reason to smile. 💗</p></article>
+        <article class="wish-card"><span>02</span><p>You don't just make my days better, you make my whole life more beautiful. 🌸</p></article>
+        <article class="wish-card"><span>03</span><p>No matter how many times life gives me a choice, I'll always choose you. Again and again. ❤️</p></article>
+        <article class="wish-card"><span>04</span><p>Happy Birthday, my Jimpi! You're my sweetest blessing. 🥹</p></article>
+      </div>
+    </section>
+
+    <section class="section gallery-section">
+      <div class="section-kicker">My favourite memories</div>
+      <h2>A few moments, a lot of love</h2>
+      <p class="section-copy">Add your favourite photos in the <code>photos</code> folder and update the image names below.</p>
+      <div class="gallery">
+       <figure><img src="photos/jimpi-1.jpg" alt="A favourite memory with You😚🫂" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><div class="photo-placeholder">Add<br>jim​pi-1.jpg</div><figcaption>A favourite memory with You♡</figcaption></figure>
+        <figure><img src="photos/jimpi-2.jpg" alt="Another favourite memory😚🫂" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><div class="photo-placeholder">Add<br>jim​pi-2.jpg</div><figcaption>Another favourite memory😚🫂</figcaption></figure>
+        <figure><img src="photos/jimpi-3.jpg" alt="A special place" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><div class="photo-placeholder">Add<br>jim​pi-3.jpg</div><figcaption>One of my happy places ♡♡</figcaption></figure>
+         <figure><img src="photos/jimpi-4.jpg" alt="A favourite memory with Jimpi" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><div class="photo-placeholder">Add<br>jim​pi-1.jpg</div><figcaption>A moment to remember ♡</figcaption></figure>
+        <figure><img src="photos/jimpi-5.jpg" alt="Another favourite memory" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><div class="photo-placeholder">Add<br>jim​pi-2.jpg</div><figcaption>A special memory ♡</figcaption></figure>
+        <figure><img src="photos/jimpi-6.jpg" alt="A special memory" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><div class="photo-placeholder">Add<br>jim​pi-3.jpg</div><figcaption>A special place♡</figcaption></figure>
+      </div>
+      </div>
+    </section>
+   
+<section class="video-section">
+    <div class="section-kicker">04 · Our memories</div>
+    <h2>Our Beautiful Memories ❤️</h2>
+    <p class="video-subtitle">Every moment with you is special.</p>
+
+    <div class="video-grid">
+
+        <div class="video-card">
+            <video controls playsinline preload="metadata">
+                <source src="videos/memory-1.mp4" type="video/mp4">
+            </video>
+            <h3>Memory 01 ❤️</h3>
+            <p>A moment to remember</p>
+        </div>
+
+        <div class="video-card">
+            <video controls playsinline preload="metadata">
+                <source src="videos/memory-2.mp4" type="video/mp4">
+            </video>
+            <h3>Memory 02 💗</h3>
+            <p>Some beautiful moments</p>
+        </div>
+
+        <div class="video-card">
+            <video controls playsinline preload="metadata">
+                <source src="videos/memory-3.mp4" type="video/mp4">
+            </video>
+            <h3>Memory 03 🥹</h3>
+            <p>Memories to cherish forever</p>
+        </div>
+
+    </div>
+</section>
+
+     <section class="section final-section">
+      <div class="final-heart">♥</div>
+      <div class="section-kicker">One last thing</div>
+      <h2>My hand will always look for yours.</h2>
+      <p>No matter where life takes us, I hope my hand is always the one you hold.</p>
+      <div class="final-line">Happy Birthday, Janeman😚🫂 <span>❤️</span></div>
+      <div class="signature">With all my love,<br><strong>Junaid</strong></div>
+    </section>
+  </main>
+
+  <footer>Made with love, just for Jimpi · Junpi ♡</footer>
+  <audio id="bgMusic" src="music/our-song.mp3" loop></audio>
+  <script src="script.js"></script>
+</body>
+</html>
